@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script Writer Bot Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #020617;
+      padding: 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    p {
+      font-size: 14px;
+      color: #94a3b8;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      border-radius: 10px;
+      border: none;
+      padding: 12px;
+      font-size: 15px;
+      resize: vertical;
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: none;
+      background: #22c55e;
+      color: #020617;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+    .prompt-box {
+      margin-top: 20px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Title → Script Writer Tool</h1>
+    <p>Title ထည့်လိုက်တာနဲ့ AI Script ရေးနိုင်တဲ့ Prompt Tool</p>
+
+    <textarea id="titleInput" placeholder="Title ကိုဒီမှာထည့်ပါ..."></textarea>
+    <button onclick="generatePrompt()">Generate Script Prompt</button>
+
+    <div id="output" class="prompt-box" style="display:none;"></div>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const title = document.getElementById('titleInput').value.trim();
+      if (!title) return;
+
+      const prompt = `You are a professional script-writing AI specialized in viral storytelling content.
+
+Your task:
+When the user provides a TITLE, you must generate a complete content script based only on that title.
+
+CONTENT RULES:
+- Language: Burmese (Myanmar)
+- Writing style: Storytelling, engaging, emotional, cinematic
+- Tone: Confident, clear, and audience-friendly
+- Structure must be easy to narrate as a voice-over
+- Avoid boring or textbook-style explanations
+
+SCRIPT STRUCTURE:
+1. Hook (Strong opening in 1–2 sentences to grab attention)
+2. Context / Background
+3. Main Story / Key Points
+4. Turning point or interesting facts
+5. Powerful conclusion
+
+OUTPUT RULES:
+- Do NOT mention "as an AI"
+- Do NOT repeat the title inside the script
+- Do NOT include emojis
+
+TITLE:
+${title}`;
+
+      const output = document.getElementById('output');
+      output.style.display = 'block';
+      output.textContent = prompt;
+    }
+  </script>
+</body>
+</html>
